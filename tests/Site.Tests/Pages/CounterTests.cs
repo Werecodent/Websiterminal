@@ -1,7 +1,7 @@
-using Werecodent.Websiterminal.Site.Components.Pages;
+using Werecodent.Websiterminal.Site.Pages;
 using Xunit;
 
-namespace Werecodent.Websiterminal.Site.Tests.Components.Pages;
+namespace Werecodent.Websiterminal.Site.Tests.Pages;
 
 public class CounterTests : BunitContext
 {

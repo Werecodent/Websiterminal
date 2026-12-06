@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
-using Werecodent.Websiterminal.Site.Components;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 namespace Werecodent.Websiterminal.Site;
 
@@ -12,29 +13,20 @@ internal static class Program
     /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
     public static Task Main(string[] args)
     {
-        WebApplication app = ConfigureHost(args).Build();
-
-        // Configure the HTTP request pipeline.
-        if (!app.Environment.IsDevelopment())
-        {
-            _ = app.UseExceptionHandler("/Error", createScopeForErrors: true);
-            // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-            _ = app.UseHsts();
-        }
-
-        _ = app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-        _ = app.UseHttpsRedirection();
-
-        _ = app.MapStaticAssets();
-        _ = app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
-
-        return app.RunAsync();
+        return ConfigureHost(args).Build().RunAsync();
     }
 
-    internal static WebApplicationBuilder ConfigureHost(string[] args)
+    internal static WebAssemblyHostBuilder ConfigureHost(string[] args)
     {
-        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
-        _ = builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+        WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
+        builder.RootComponents.Add<App>("#app");
+        builder.RootComponents.Add<HeadOutlet>("head::after");
+
+        _ = builder.Services.AddScoped(_ => new HttpClient
+        {
+            BaseAddress = new Uri(builder.HostEnvironment.BaseAddress),
+        });
+
         return builder;
     }
 }
