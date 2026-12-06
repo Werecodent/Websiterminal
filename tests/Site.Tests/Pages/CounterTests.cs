@@ -9,7 +9,7 @@ public class CounterTests : BunitContext
     public void IncrementCount_CounterStartsAtZero()
     {
         IRenderedComponent<Counter> cut = Render<Counter>();
-        cut.Find("p").MarkupMatches("<p>Count == 0</p>");
+        cut.Find("p").MarkupMatches("<p role=\"status\">Count == 0</p>");
     }
 
     [Fact]
@@ -17,6 +17,6 @@ public class CounterTests : BunitContext
     {
         IRenderedComponent<Counter> cut = Render<Counter>();
         cut.Find("button").Click();
-        cut.Find("p").MarkupMatches("<p>Count == 1</p>");
+        cut.Find("p").MarkupMatches("<p role=\"status\">Count == 1</p>");
     }
 }

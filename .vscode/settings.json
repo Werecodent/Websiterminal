@@ -21,6 +21,9 @@
     "[xml]": {
         "editor.defaultFormatter": "csharpier.csharpier-vscode"
     },
+    "[razor]": {
+        "editor.defaultFormatter": "csharpier.csharpier-vscode"
+    },
     "[min]": {
         "editor.formatOnSave": false
     },
@@ -38,16 +41,20 @@
         "cooldown",
         "docfx",
         "globaltool",
+        "Hsts",
         "importmap",
         "LASTEXITCODE",
         "Lindhart",
         "Meziantou",
         "netstandard",
+        "nosnippet",
         "onclick",
         "Pkgcoverlet",
+        "rendermode",
         "reportgenerator",
         "Roslynator",
         "runsettings",
+        "stylesheet",
         "targetdir",
         "testsettings",
         "Websiterminal",
