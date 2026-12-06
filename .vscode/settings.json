@@ -21,6 +21,9 @@
     "[xml]": {
         "editor.defaultFormatter": "csharpier.csharpier-vscode"
     },
+    "[razor]": {
+        "editor.defaultFormatter": "csharpier.csharpier-vscode"
+    },
     "[min]": {
         "editor.formatOnSave": false
     },
