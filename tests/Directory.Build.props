@@ -32,7 +32,7 @@
 
   <!-- Build dependencies. -->
   <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="10.0.1" GeneratePathProperty="true" PrivateAssets="All" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1" GeneratePathProperty="true" PrivateAssets="All" />
   </ItemGroup>
 
   <!-- Test project requirements. -->

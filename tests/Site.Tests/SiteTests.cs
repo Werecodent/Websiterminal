@@ -1,5 +1,5 @@
 using System.Reflection;
-using Werecodent.Websiterminal.Site.Pages;
+using Werecodent.Websiterminal.Site.Components.Pages;
 
 namespace Werecodent.Websiterminal.Site.Tests;
 
