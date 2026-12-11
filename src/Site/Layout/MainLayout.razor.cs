@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.JSInterop;
 
 namespace Werecodent.Websiterminal.Site.Layout;
 
@@ -8,16 +9,10 @@ namespace Werecodent.Websiterminal.Site.Layout;
 #pragma warning disable CA1515 // Partial scope must match.
 
 /// <summary>Layout for terminal pages.</summary>
-public partial class MainLayout()
+/// <param name="navigator">Manages links.</param>
+/// <param name="scriptRunner">Manages script calls.</param>
+public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRunner)
 {
-    /// <summary>Manages links.</summary>
-    //[Inject]
-    //internal NavigationManager? Navigator { get; set; }
-
-    /// <summary>Manages script calls.</summary>
-    //[Inject]
-    //internal IJSRuntime? ScriptRunner { get; set; }
-
     private InputText? _promptRef;
 
     internal List<Command> Executions { get; } = [];
@@ -80,11 +75,11 @@ public partial class MainLayout()
 
     private void HandleSay(string? prompt, string target)
     {
-        /*if (!Navigator!.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
+        if (!navigator.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
         {
             AddError(prompt, "Error: 400 (Bad Request)");
             return;
-        }*/
+        }
 
         switch (target.ToUpper(CultureInfo.CurrentCulture))
         {
@@ -152,10 +147,10 @@ public partial class MainLayout()
                 await OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
                 break;
             case "home":
-                //Navigator!.NavigateTo("", true);
+                navigator.NavigateTo("", true);
                 break;
             default:
-                //Navigator!.NavigateTo(target, true);
+                navigator.NavigateTo(target, true);
                 break;
         }
     }
@@ -164,7 +159,7 @@ public partial class MainLayout()
     {
         try
         {
-            //await ScriptRunner!.InvokeVoidAsync("open", link, "_blank");
+            await scriptRunner.InvokeVoidAsync("open", link, "_blank");
             AddResponse(prompt, "Opened link in a new tab.");
         }
         catch (Exception)
