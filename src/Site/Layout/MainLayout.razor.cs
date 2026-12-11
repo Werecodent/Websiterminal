@@ -9,12 +9,16 @@ namespace Werecodent.Websiterminal.Site.Layout;
 #pragma warning disable CA1515 // Partial scope must match.
 
 /// <summary>Layout for terminal pages.</summary>
-/// <param name="navigator">Manages links.</param>
-/// <param name="scriptRunner">Manages script calls.</param>
-public partial class MainLayout(
-    NavigationManager navigator /*, IJSRuntime scriptRunner*/
-)
+public partial class MainLayout()
 {
+    /// <summary>Manages links.</summary>
+    [Inject]
+    internal NavigationManager? Navigator { get; set; }
+
+    /// <summary>Manages script calls.</summary>
+    [Inject]
+    internal IJSRuntime? ScriptRunner { get; set; }
+
     private InputText? _promptRef;
 
     internal List<Command> Executions { get; } = [];
@@ -77,7 +81,7 @@ public partial class MainLayout(
 
     private void HandleSay(string? prompt, string target)
     {
-        if (!navigator.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
+        if (!Navigator!.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
         {
             AddError(prompt, "Error: 400 (Bad Request)");
             return;
@@ -149,10 +153,10 @@ public partial class MainLayout(
                 await OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
                 break;
             case "home":
-                navigator.NavigateTo("", true);
+                Navigator!.NavigateTo("", true);
                 break;
             default:
-                navigator.NavigateTo(target, true);
+                Navigator!.NavigateTo(target, true);
                 break;
         }
     }
@@ -161,7 +165,7 @@ public partial class MainLayout(
     {
         try
         {
-            //await scriptRunner.InvokeVoidAsync("open", link, "_blank");
+            await ScriptRunner!.InvokeVoidAsync("open", link, "_blank");
             AddResponse(prompt, "Opened link in a new tab.");
         }
         catch (Exception)
