@@ -8,7 +8,7 @@ insert_final_newline = true
 [*.{cmd,ps1}]
 end_of_line = crlf
 
-[*.cs]
+[*.{cs,razor,cshtml}]
 guidelines = 120
 max_line_length = 100
 

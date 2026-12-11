@@ -21,9 +21,6 @@
     "[xml]": {
         "editor.defaultFormatter": "csharpier.csharpier-vscode"
     },
-    "[razor]": {
-        "editor.defaultFormatter": "csharpier.csharpier-vscode"
-    },
     "[min]": {
         "editor.formatOnSave": false
     },
@@ -33,6 +30,7 @@
     "cSpell.words": [
         "Analyser",
         "ASPNETCORE",
+        "autofocus",
         "Blazor",
         "buildtransitive",
         "Bunit",
@@ -43,11 +41,15 @@
         "globaltool",
         "Hsts",
         "importmap",
+        "inheritdoc",
         "LASTEXITCODE",
         "Lindhart",
         "Meziantou",
         "netstandard",
+        "noai",
+        "noimageai",
         "nosnippet",
+        "onblur",
         "onclick",
         "Pkgcoverlet",
         "rendermode",
@@ -57,9 +59,11 @@
         "stylesheet",
         "targetdir",
         "testsettings",
+        "urlset",
         "Websiterminal",
         "Werebunny",
         "Werecodent",
+        "wwwroot",
         "Xunit"
     ],
     "cSpell.ignorePaths": [
@@ -71,6 +75,7 @@
         ".editorconfig",
         ".gitignore",
         "nuget.config",
+        "robots.txt",
         "*.min.*",
         "*.css"
     ],
@@ -79,5 +84,6 @@
         "Maximum Word Length Exceeded": false,
     },
     "editor.inlineSuggest.enabled": false,
+    "editor.inlayHints.enabled": "off",
     "explorer.autoReveal": "focusNoScroll"
 }
