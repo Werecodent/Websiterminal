@@ -1,40 +1,15 @@
 ﻿@inherits LayoutComponentBase
-
-<main>
-    <article>
-        @Body
-        <p>&gt; list user commands</p>
-        <p>* <a href="/" @onclick=@(_ => RunAsync("goto home")) @onclick:preventDefault>goto home</a></p>
-        <p>* <a href="game" @onclick=@(_ => RunAsync("goto game")) @onclick:preventDefault>goto game</a></p>
-        <p>
-            * <a href="https://github.com/Werecodent" target="_blank" @onclick=@(_ => RunAsync("goto github"))
-                 @onclick:preventDefault>goto github</a> ⤤
-        </p>
-        <p>
-            * <a href="https://github.com/sponsors/Werecodent" target="_blank" @onclick=@(_ => RunAsync("goto sponsor"))
-                 @onclick:preventDefault>goto sponsor</a> ⤤
-        </p>
-        <p>* display contact</p>
-        <p>Enter or click the desired command.</p>
-        @foreach (Command execution in Executions)
-        {
-            <p>&gt; @execution.Prompt
-            </p>
-            if (execution.IsError)
-            {
-                <p class="error">@execution.Result
-                </p>
-            }
-            else if (execution.Result != null)
-            {
-                <p>@execution.Result</p>
-            }
-        }
-        <EditForm Model="CurrentPrompt" OnValidSubmit="RunCommandAsync">
-            <p>&gt;
-                <InputText class="prompt" autocomplete="off" maxLength=32 @ref=_promptRef
-                           @bind-Value=CurrentPrompt.Prompt /><button class="submit" type="submit">⏎</button>
-            </p>
-        </EditForm>
-    </article>
-</main>
+<div class="page">
+    <main>
+        <article class="content px-4">
+            <pre>
+ __    __                            _            _   
+/ / /\ \ \___ _ __ ___  ___ ___   __| | ___ _ __ | |_ 
+\ \/  \/ / _ \ `__/ _ \/ __/ _ \ / _` |/ _ \ `_ \| __|
+ \  /\  /  __/ | |  __/ (_| (_) | (_| |  __/ | | | |_ 
+  \/  \/ \___|_|  \___|\___\___/ \__,_|\___|_| |_|\__|</pre>
+            <br />
+            @Body
+        </article>
+    </main>
+</div>
