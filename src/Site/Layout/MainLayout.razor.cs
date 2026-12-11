@@ -1,7 +1,6 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.JSInterop;
 
 namespace Werecodent.Websiterminal.Site.Layout;
 
@@ -12,12 +11,12 @@ namespace Werecodent.Websiterminal.Site.Layout;
 public partial class MainLayout()
 {
     /// <summary>Manages links.</summary>
-    [Inject]
-    internal NavigationManager? Navigator { get; set; }
+    //[Inject]
+    //internal NavigationManager? Navigator { get; set; }
 
     /// <summary>Manages script calls.</summary>
-    [Inject]
-    internal IJSRuntime? ScriptRunner { get; set; }
+    //[Inject]
+    //internal IJSRuntime? ScriptRunner { get; set; }
 
     private InputText? _promptRef;
 
@@ -81,11 +80,11 @@ public partial class MainLayout()
 
     private void HandleSay(string? prompt, string target)
     {
-        if (!Navigator!.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
+        /*if (!Navigator!.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
         {
             AddError(prompt, "Error: 400 (Bad Request)");
             return;
-        }
+        }*/
 
         switch (target.ToUpper(CultureInfo.CurrentCulture))
         {
@@ -153,10 +152,10 @@ public partial class MainLayout()
                 await OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
                 break;
             case "home":
-                Navigator!.NavigateTo("", true);
+                //Navigator!.NavigateTo("", true);
                 break;
             default:
-                Navigator!.NavigateTo(target, true);
+                //Navigator!.NavigateTo(target, true);
                 break;
         }
     }
@@ -165,7 +164,7 @@ public partial class MainLayout()
     {
         try
         {
-            await ScriptRunner!.InvokeVoidAsync("open", link, "_blank");
+            //await ScriptRunner!.InvokeVoidAsync("open", link, "_blank");
             AddResponse(prompt, "Opened link in a new tab.");
         }
         catch (Exception)
