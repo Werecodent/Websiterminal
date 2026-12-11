@@ -11,7 +11,9 @@ namespace Werecodent.Websiterminal.Site.Layout;
 /// <summary>Layout for terminal pages.</summary>
 /// <param name="navigator">Manages links.</param>
 /// <param name="scriptRunner">Manages script calls.</param>
-public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRunner)
+public partial class MainLayout(
+    NavigationManager navigator /*, IJSRuntime scriptRunner*/
+)
 {
     private InputText? _promptRef;
 
@@ -159,7 +161,7 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
     {
         try
         {
-            await scriptRunner.InvokeVoidAsync("open", link, "_blank");
+            //await scriptRunner.InvokeVoidAsync("open", link, "_blank");
             AddResponse(prompt, "Opened link in a new tab.");
         }
         catch (Exception)
