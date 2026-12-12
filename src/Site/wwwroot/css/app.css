@@ -75,17 +75,14 @@ button {
     float: right;
 }
 
-.sponsors {
-    font-size: 13.3px;
-}
-
-.sponsors a {
+#sponsors a,
+#sponsors pre {
     font-size: 13.3px;
     padding: 0;
     margin: 0;
 }
 
-.sponsor {
+#sponsors img {
     position: absolute;
 }
 
