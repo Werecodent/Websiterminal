@@ -1,4 +1,4 @@
-function SetDestination() {
+function setDestination() {
     var destination = location.pathname.substring(1);
     if (destination) {
         document.getElementById("destination").innerHTML = decodeURI(destination);
@@ -7,4 +7,4 @@ function SetDestination() {
     }
 }
 
-SetDestination();
+setDestination();

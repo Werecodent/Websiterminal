@@ -75,3 +75,15 @@ pre {
 #blazor-error-ui {
     display: none;
 }
+
+@media (min-width: 641px) {
+    header {
+        padding-top: 1.1rem;
+    }
+
+    div#blazor-error-ui,
+    div#app,
+    header {
+        padding-left: 2rem;
+    }
+}
