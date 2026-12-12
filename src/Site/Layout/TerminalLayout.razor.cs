@@ -11,7 +11,7 @@ namespace Werecodent.Websiterminal.Site.Layout;
 /// <summary>Layout for terminal pages.</summary>
 /// <param name="navigator">Manages links.</param>
 /// <param name="scriptRunner">Manages script calls.</param>
-public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRunner)
+public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scriptRunner)
 {
     private InputText? _promptRef;
 

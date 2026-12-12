@@ -18,6 +18,8 @@ internal static class Program
 
     internal static WebAssemblyHostBuilder ConfigureHost(string[] args)
     {
+        ArgumentNullException.ThrowIfNull(args);
+
         WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
         builder.RootComponents.Add<App>("#app");
         builder.RootComponents.Add<HeadOutlet>("head::after");

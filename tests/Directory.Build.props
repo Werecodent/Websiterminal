@@ -47,6 +47,7 @@
     <PackageReference Include="xunit.v3" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="All" />
 
+    <Using Include="Xunit" />
     <Using Include="Werecodent.CreateAndFake" />
     <Using Include="Werecodent.CreateAndFake.Faking" />
     <Using Include="Werecodent.CreateAndFake.Fluent" />

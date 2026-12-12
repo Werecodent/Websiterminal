@@ -13,7 +13,10 @@
   "files.associations": {
     "*.min.*": "min"
   },
-  "[csharp][xml]": {
+  "[csharp]": {
+    "editor.defaultFormatter": "csharpier.csharpier-vscode"
+  },
+  "[xml]": {
     "editor.defaultFormatter": "csharpier.csharpier-vscode"
   },
   "[min]": {

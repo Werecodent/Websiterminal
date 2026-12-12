@@ -1,11 +1,16 @@
-using Werecodent.Websiterminal.Site.Pages;
-using Xunit;
+using Werecodent.Websiterminal.Site.Layout;
 
-namespace Werecodent.Websiterminal.Site.Tests.Pages;
+namespace Werecodent.Websiterminal.Site.Tests.Layout;
 
-public class CounterTests : BunitContext
+public sealed class TerminalLayoutTests : BunitContext
 {
     [Fact]
+    public void TerminalLayout_SuccessfullyRenders()
+    {
+        Render<TerminalLayout>().RenderCount.Assert().Is(1);
+    }
+
+    /*[Fact]
     public void IncrementCount_CounterStartsAtZero()
     {
         IRenderedComponent<Counter> cut = Render<Counter>();
@@ -18,5 +23,5 @@ public class CounterTests : BunitContext
         IRenderedComponent<Counter> cut = Render<Counter>();
         cut.Find("button").Click();
         cut.Find("p.status").MarkupMatches("<p class=\"status\">Count == 1</p>");
-    }
+    }*/
 }

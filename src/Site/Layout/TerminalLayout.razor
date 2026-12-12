@@ -18,12 +18,10 @@
         <p>Type or click the desired command.</p>
         @foreach (Command execution in Executions)
         {
-            <p>&gt; @execution.Prompt
-            </p>
+            <p>&gt; @execution.Prompt</p>
             if (execution.IsError)
             {
-                <p class="error">@execution.Result
-                </p>
+                <p class="error">@execution.Result</p>
             }
             else if (execution.Result != null)
             {
@@ -31,11 +29,12 @@
             }
         }
         <EditForm Model="CurrentPrompt" OnValidSubmit="RunCommandAsync">
-            <p>&gt;
+            <span class="input">
+                <p>&gt; </p>
                 <InputText class="prompt" autocomplete="off" maxLength="32" placeholder="(type command here)"
-                           @ref=@_promptRef @bind-Value=@CurrentPrompt.Prompt @onkeyup=@ReadKey /><button class="submit"
-                                                                                               type="submit">⏎</button>
-            </p>
+                           @ref=@_promptRef @bind-Value=@CurrentPrompt.Prompt @onkeyup=@ReadKey />
+                <button class="submit" type="submit">⏎</button>
+            </span>
         </EditForm>
     </article>
 </main>
