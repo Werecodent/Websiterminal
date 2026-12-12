@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
@@ -46,25 +45,25 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
 
     private async Task RunAsync(string? prompt, string command, string target)
     {
-        switch (command)
+        switch (command.ToUpperInvariant())
         {
             case "":
                 AddResponse(prompt, null);
                 break;
-            case "say":
+            case "SAY":
                 HandleSay(prompt, target);
                 break;
-            case "display":
+            case "DISPLAY":
                 HandleDisplay(prompt, target);
                 break;
-            case "goto":
+            case "GOTO":
                 await HandleGotoAsync(prompt, target);
                 break;
-            case "load":
-            case "list":
+            case "LOAD":
+            case "LIST":
                 AddError(prompt, "Error: 403 (Forbidden)");
                 break;
-            case "brew":
+            case "BREW":
                 AddError(prompt, "Error: 418 (I'm a teapot)");
                 break;
             default:
@@ -75,13 +74,18 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
 
     private void HandleSay(string? prompt, string target)
     {
-        if (!navigator.Uri.Trim('/').EndsWith("game", StringComparison.InvariantCulture))
+        if (
+            !navigator
+                .Uri.Trim('/')
+                .ToUpperInvariant()
+                .EndsWith("GAME", StringComparison.InvariantCulture)
+        )
         {
             AddError(prompt, "Error: 400 (Bad Request)");
             return;
         }
 
-        switch (target.ToUpper(CultureInfo.CurrentCulture))
+        switch (target.ToUpperInvariant())
         {
             case "MIRROR":
             case "A MIRROR":
@@ -114,9 +118,9 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
             return $"<a href=mailto:{name}@{domain}>{name}@{domain}</a>";
         }
 
-        switch (target)
+        switch (target.ToUpperInvariant())
         {
-            case "contact":
+            case "CONTACT":
                 AddResponse(
                     prompt,
                     string.Join(
@@ -127,7 +131,7 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
                     )
                 );
                 break;
-            case "page":
+            case "PAGE":
                 AddError(prompt, "Error: 403 (Forbidden)");
                 break;
             default:
@@ -138,15 +142,15 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
 
     private async Task HandleGotoAsync(string? prompt, string target)
     {
-        switch (target)
+        switch (target.ToUpperInvariant())
         {
-            case "github":
+            case "GITHUB":
                 await OpenInNewTabAsync(prompt, "https://github.com/Werecodent");
                 break;
-            case "sponsor":
+            case "SPONSOR":
                 await OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
                 break;
-            case "home":
+            case "HOME":
                 navigator.NavigateTo("", true);
                 break;
             default:

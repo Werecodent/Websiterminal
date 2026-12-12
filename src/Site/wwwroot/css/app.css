@@ -26,10 +26,9 @@ p.error {
     text-shadow: 0 0 1px #FF5F1F, 0 0 2px #EBA937, 0 0 4px #CC310E;
 }
 
-.prompt {
-    width: 320px;
-    background: transparent;
-    border: none;
+::placeholder {
+    color: #025839;
+    text-shadow: none;
 }
 
 div {
@@ -37,9 +36,9 @@ div {
 }
 
 button {
-    border: none;
-    cursor: pointer;
     text-decoration: underline;
+    cursor: pointer;
+    border: none;
 }
 
 :focus {
@@ -49,6 +48,12 @@ button {
 .company {
     font-weight: bold;
     font-size: smaller;
+}
+
+.prompt {
+    width: 320px;
+    border: none;
+    background: transparent;
 }
 
 .progress-bar {
@@ -67,8 +72,8 @@ button {
 .progress-text:after {
     content: var(--blazor-load-percentage-text, "%");
     font-weight: bold;
-    color: #505050;
-    text-shadow: 0 0 2px #202020;
+    color: #404040;
+    text-shadow: 0 0 1px #202020, 0 0 2px #606060;
 }
 
 #sponsors {
@@ -106,7 +111,7 @@ button {
     }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 419px) {
     #sponsors {
         display: none;
     }

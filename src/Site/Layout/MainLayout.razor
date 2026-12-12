@@ -14,8 +14,8 @@
             * <a href="https://github.com/sponsors/Werecodent" target="_blank" @onclick=@(_ => RunAsync("goto sponsor"))
                  @onclick:preventDefault>goto sponsor</a> ⤤
         </p>
-        <p>* display contact</p>
-        <p>Enter or click the desired command.</p>
+        <p>* display contact <span class="dull">(click disabled)</span></p>
+        <p>Type or click the desired command.</p>
         @foreach (Command execution in Executions)
         {
             <p>&gt; @execution.Prompt
@@ -32,8 +32,8 @@
         }
         <EditForm Model="CurrentPrompt" OnValidSubmit="RunCommandAsync">
             <p>&gt;
-                <InputText class="prompt" autocomplete="off" maxLength=32 @ref=_promptRef
-                           @bind-Value=CurrentPrompt.Prompt /><button class="submit" type="submit">⏎</button>
+                <InputText class="prompt" autocomplete="off" maxLength=32 placeholder="(type command here)"
+                           @ref=_promptRef @bind-Value=CurrentPrompt.Prompt /><button class="submit" type="submit">⏎</button>
             </p>
         </EditForm>
     </article>
