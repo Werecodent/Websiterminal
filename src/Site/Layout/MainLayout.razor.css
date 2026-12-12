@@ -1,8 +1,8 @@
 button.submit {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 .dull {
-    color: #025839;
-    text-shadow: none;
+  color: #025839;
+  text-shadow: 0 0 1px #606060;
 }

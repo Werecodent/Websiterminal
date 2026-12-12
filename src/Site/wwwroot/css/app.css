@@ -1,12 +1,16 @@
 * {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 }
 
 p {
-    margin: 1px;
-    padding: 1px;
-    max-width: 356px;
+  margin: 1px;
+  padding: 1px;
+  max-width: 356px;
+}
+
+body {
+  width: 100%;
 }
 
 a,
@@ -14,105 +18,113 @@ pre,
 html,
 button,
 .prompt {
-    font-family: 'Courier New', monospace;
-    font-size: medium;
-    background-color: #202020;
-    color: #14FF67;
-    text-shadow: 0 0 1px #39FF14, 0 0 2px #80FF80, 0 0 4px #025839;
+  font-family: "Courier New", monospace;
+  font-size: medium;
+  border: none;
+  background-color: #202020;
+  color: #14ff67;
+  text-shadow:
+    0 0 1px #39ff14,
+    0 0 2px #80ff80,
+    0 0 4px #025839;
 }
 
 p.error {
-    color: #FFBF00;
-    text-shadow: 0 0 1px #FF5F1F, 0 0 2px #EBA937, 0 0 4px #CC310E;
+  color: #ffbf00;
+  text-shadow:
+    0 0 1px #ff5f1f,
+    0 0 2px #eba937,
+    0 0 4px #cc310e;
 }
 
 ::placeholder {
-    color: #025839;
-    text-shadow: none;
+  color: #025839;
+  text-shadow: 0 0 1px #606060;
 }
 
 div {
-    height: min-content;
+  height: min-content;
 }
 
 button {
-    text-decoration: underline;
-    cursor: pointer;
-    border: none;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 :focus {
-    outline: none;
+  outline: none;
 }
 
 .company {
-    font-weight: bold;
-    font-size: smaller;
+  font-weight: bold;
+  font-size: smaller;
 }
 
 .prompt {
-    width: 320px;
-    border: none;
-    background: transparent;
+  width: 320px;
 }
 
 .progress-bar {
-    width: 356px;
-    border-radius: 5px;
-    background-color: #606060;
+  width: 356px;
+  border-radius: 5px;
+  background-color: #606060;
 }
 
 .progress-fill {
-    width: var(--blazor-load-percentage, 0%);
-    border-radius: 5px;
-    background-color: #32CD32;
-    box-shadow: 0 0 1px #39FF14, 0 0 16px #408040;
+  width: var(--blazor-load-percentage, 0%);
+  border-radius: 5px;
+  background-color: #32cd32;
+  box-shadow:
+    0 0 1px #39ff14,
+    0 0 16px #408040;
 }
 
 .progress-text:after {
-    content: var(--blazor-load-percentage-text, "%");
-    font-weight: bold;
-    color: #404040;
-    text-shadow: 0 0 1px #202020, 0 0 2px #606060;
+  content: var(--blazor-load-percentage-text, "%");
+  font-weight: bold;
+  color: #404040;
+  text-shadow:
+    0 0 1px #202020,
+    0 0 2px #606060;
 }
 
 #sponsors {
-    float: right;
+  float: right;
 }
 
 #sponsors a,
 #sponsors p {
-    font-size: 13.3px;
-    padding: 0;
-    margin: 0;
+  font-size: 13.3px;
+  padding: 0;
+  margin: 0;
 }
 
 #sponsors img {
-    position: absolute;
+  position: absolute;
 }
 
 #blazor-error-ui {
-    display: none;
+  display: none;
 }
 
 @media (min-width: 641px) {
-    header {
-        padding-top: 1.1rem;
-    }
+  header {
+    padding-top: 1.1rem;
+  }
 
-    #sponsors {
-        padding-right: 2rem;
-    }
+  #sponsors {
+    padding-right: 2rem;
+  }
 
-    #blazor-error-ui,
-    #app,
-    header {
-        padding-left: 2rem;
-    }
+  #blazor-error-ui,
+  #app,
+  header {
+    padding-left: 2rem;
+  }
 }
 
 @media (max-width: 419px) {
-    #sponsors {
-        display: none;
-    }
+  #sponsors {
+    display: none;
+  }
 }

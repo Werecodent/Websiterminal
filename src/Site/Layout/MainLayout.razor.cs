@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 
 namespace Werecodent.Websiterminal.Site.Layout;
@@ -14,6 +15,8 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
 {
     private InputText? _promptRef;
 
+    private int _promptPosition = 0;
+
     internal List<Command> Executions { get; } = [];
 
     internal Command CurrentPrompt { get; private set; } = new();
@@ -25,6 +28,42 @@ public partial class MainLayout(NavigationManager navigator, IJSRuntime scriptRu
         public MarkupString? Result { get; set; }
 
         public string? Prompt { get; set; }
+    }
+
+    internal void ReadKey(KeyboardEventArgs args)
+    {
+        void setPrompt()
+        {
+            if (_promptPosition == 0)
+            {
+                CurrentPrompt = new();
+            }
+            else
+            {
+                CurrentPrompt = new() { Prompt = Executions[^_promptPosition].Prompt };
+            }
+        }
+
+        if (args.Key.Contains("up", StringComparison.InvariantCultureIgnoreCase))
+        {
+            if (++_promptPosition > Executions.Count)
+            {
+                _promptPosition = 0;
+            }
+            setPrompt();
+        }
+        else if (args.Key.Contains("down", StringComparison.InvariantCultureIgnoreCase))
+        {
+            if (--_promptPosition < 0)
+            {
+                _promptPosition = Executions.Count;
+            }
+            setPrompt();
+        }
+        else
+        {
+            _promptPosition = 0;
+        }
     }
 
     internal async Task RunCommandAsync()

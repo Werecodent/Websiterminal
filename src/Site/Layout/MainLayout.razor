@@ -32,8 +32,9 @@
         }
         <EditForm Model="CurrentPrompt" OnValidSubmit="RunCommandAsync">
             <p>&gt;
-                <InputText class="prompt" autocomplete="off" maxLength=32 placeholder="(type command here)"
-                           @ref=_promptRef @bind-Value=CurrentPrompt.Prompt /><button class="submit" type="submit">⏎</button>
+                <InputText class="prompt" autocomplete="off" maxLength="32" placeholder="(type command here)"
+                           @ref=@_promptRef @bind-Value=@CurrentPrompt.Prompt @onkeyup=@ReadKey /><button class="submit"
+                                                                                               type="submit">⏎</button>
             </p>
         </EditForm>
     </article>
