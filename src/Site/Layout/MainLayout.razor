@@ -38,30 +38,3 @@
         </EditForm>
     </article>
 </main>
-
-@code {
-    private InputText? _promptRef;
-
-    internal List<Command> Executions { get; } = [];
-
-    internal Command CurrentPrompt { get; private set; } = new();
-
-    internal sealed class Command
-    {
-        public bool IsError { get; set; } = true;
-
-        public MarkupString? Result { get; set; }
-
-        public string? Prompt { get; set; }
-    }
-
-    Task RunAsync(string? prompt)
-    {
-        return Task.CompletedTask;
-    }
-
-    Task RunCommandAsync()
-    {
-        return Task.CompletedTask;
-    }
-}
