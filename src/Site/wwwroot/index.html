@@ -8,37 +8,30 @@
     <title>Werecodent</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
-    <link rel="stylesheet" href="css/App.css" />
+    <link rel="stylesheet" href="css/app.css" />
     <link rel="stylesheet" href="Werecodent.Websiterminal.Site.styles.css" />
     <link rel="icon" type="image/svg" href="logos/WerecodentLogo.svg" />
     <script type="importmap"></script>
 </head>
 
 <body>
-    <div id="app">
-        <div class="page">
-            <main>
-                <article class="content px-4">
-                    <pre>
+    <header>
+        <pre class="company">
  __    __                            _            _   
 / / /\ \ \___ _ __ ___  ___ ___   __| | ___ _ __ | |_ 
 \ \/  \/ / _ \ `__/ _ \/ __/ _ \ / _` |/ _ \ `_ \| __|
  \  /\  /  __/ | |  __/ (_| (_) | (_| |  __/ | | | |_ 
   \/  \/ \___|_|  \___|\___\___/ \__,_|\___|_| |_|\__|</pre>
-                    <br />
-                    <p>&gt; goto 'home'</p>
-                    <p>&gt; load page</p>
-                    <div class="loading">
-                        <div class="progress-bar">
-                            <div class="progress">
-                                <p class="loading-progress-text"></p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </main>
+        <br />
+        <p>&gt; goto '<span id="destination"></span>'
+        </p>
+        <p>&gt; load page</p>
+        <div class="progress-bar">
+            <div class="progress-fill">
+                <p class="progress-text"></p>
+            </div>
         </div>
-    </div>
+    </header>
 
     <div id="blazor-error-ui">
         <p class="error">Error: 500 (Internal Server Error)</p>
