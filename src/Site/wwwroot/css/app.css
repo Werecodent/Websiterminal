@@ -76,7 +76,7 @@ button {
 }
 
 #sponsors a,
-#sponsors pre {
+#sponsors p {
     font-size: 13.3px;
     padding: 0;
     margin: 0;
@@ -103,5 +103,11 @@ button {
     #app,
     header {
         padding-left: 2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    #sponsors {
+        display: none;
     }
 }
