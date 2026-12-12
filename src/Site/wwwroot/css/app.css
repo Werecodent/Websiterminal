@@ -90,10 +90,13 @@ button {
 
 #sponsors {
   float: right;
+  margin-right: -1px;
+  box-sizing: border-box;
 }
 
 #sponsors a,
-#sponsors p {
+#sponsors p,
+#sponsors img {
   font-size: 13.3px;
   padding: 0;
   margin: 0;
