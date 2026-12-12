@@ -90,7 +90,7 @@ button {
 
 #sponsors {
   float: right;
-  width: min-content;
+  width: 64px;
 }
 
 #sponsors a,
