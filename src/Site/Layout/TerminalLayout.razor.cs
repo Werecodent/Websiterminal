@@ -61,6 +61,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
     {
         await RunAsync(CurrentPrompt.Prompt);
         CurrentPrompt = new();
+        _promptPosition = 0;
     }
 
     internal Task RunAsync(string? prompt)
