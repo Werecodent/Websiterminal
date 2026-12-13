@@ -9,5 +9,5 @@ public sealed class SiteTests : AssemblyTester
     protected override Assembly CodeAssembly => typeof(TerminalLayout).Assembly;
 
     protected override Func<TesterOptions, TesterOptions>? OptionConfiguration { get; } =
-        opt => opt with { ClassCoverageExclusions = ["_Imports", "Command"] };
+        opt => opt with { ClassCoverageExclusions = ["_Imports"] };
 }

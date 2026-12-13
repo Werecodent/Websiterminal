@@ -21,15 +21,6 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
 
     internal Command CurrentPrompt { get; private set; } = new();
 
-    internal sealed class Command
-    {
-        public bool IsError { get; set; } = true;
-
-        public MarkupString? Result { get; set; }
-
-        public string? Prompt { get; set; }
-    }
-
     internal void ReadKey(KeyboardEventArgs args)
     {
         void setPrompt()

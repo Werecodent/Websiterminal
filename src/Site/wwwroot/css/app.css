@@ -58,7 +58,7 @@ button {
 .company {
   font-weight: bold;
   font-size: smaller;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .prompt {
