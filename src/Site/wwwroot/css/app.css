@@ -58,6 +58,7 @@ button {
 .company {
   font-weight: bold;
   font-size: smaller;
+  overflow-x: hidden;
 }
 
 .prompt {
@@ -89,7 +90,6 @@ button {
 }
 
 #sponsors {
-  display: none;
   float: right;
   width: 64px;
 }
@@ -126,9 +126,8 @@ button {
   }
 }
 
-@media (min-width: 419px) {
+@media (max-width: 419px) {
   #sponsors {
-    display: block;
-    overflow-x: hidden;
+    display: none;
   }
 }
