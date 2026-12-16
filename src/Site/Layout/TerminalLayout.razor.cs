@@ -33,7 +33,10 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
         {
             CurrentTextPrompt = _history.ViewNextPrompt();
         }
-        else
+        else if (
+            !args.Key.Contains("right", StringComparison.InvariantCultureIgnoreCase)
+            && !args.Key.Contains("left", StringComparison.InvariantCultureIgnoreCase)
+        )
         {
             _history.ResetPromptView();
         }

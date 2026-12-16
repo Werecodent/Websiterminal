@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using Werecodent.Websiterminal.Site.Layout;
 
 namespace Werecodent.Websiterminal.Site.Tests.Layout;
@@ -47,12 +48,57 @@ public sealed class TerminalLayoutTests : BunitContext
         cut.Markup.Split(prompt).Assert().HasCount(4);
     }
 
+    [Theory, RandomData]
+    public async Task ReadPromptKey_IgnoresHorizontalKeys(string prompt)
+    {
+        IRenderedComponent<TerminalLayout> cut = Render<TerminalLayout>();
+
+        await SubmitPromptAsync(prompt, cut);
+        cut.Markup.Split(prompt).Assert().HasCount(2);
+
+        await cut.Find(".prompt").KeyUpAsync(Key.Up);
+        await cut.Find(".prompt").KeyUpAsync(Key.Right);
+        await cut.Find(".prompt").KeyUpAsync(Key.Left);
+        await cut.Find(".prompt").KeyUpAsync(Key.Down);
+        await cut.Find(".prompt").KeyUpAsync(Key.Up);
+        await cut.Find(".submit").ClickAsync();
+        cut.Markup.Split(prompt).Assert().HasCount(3);
+    }
+
+    [Theory, RandomData]
+    public async Task ReadPromptKey_TypingResetsView(string prompt)
+    {
+        IRenderedComponent<TerminalLayout> cut = Render<TerminalLayout>();
+
+        await SubmitPromptAsync(prompt, cut);
+        cut.Markup.Split(prompt).Assert().HasCount(2);
+
+        await cut.Find(".prompt").KeyUpAsync(Key.Up);
+        await cut.Find(".prompt").KeyUpAsync(Key.NumberPad5);
+        await cut.Find(".prompt").KeyUpAsync(Key.Up);
+        await cut.Find(".submit").ClickAsync();
+        cut.Markup.Split(prompt).Assert().HasCount(3);
+    }
+
     [Fact]
     public async Task RunAsync_EmptyValid()
     {
         IRenderedComponent<TerminalLayout> cut = Render<TerminalLayout>();
         await cut.Find(".submit").ClickAsync();
         cut.FindAll(".result").Count.Assert().Is(0);
+    }
+
+    [Fact]
+    public async Task RunAsync_CommandsClickable()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+
+        IRenderedComponent<TerminalLayout> cut = Render<TerminalLayout>();
+        foreach (IElement button in cut.FindAll(".command"))
+        {
+            await button.ClickAsync();
+        }
+        cut.FindAll(".error").Count.Assert().Is(0);
     }
 
     [Theory, RandomData]
@@ -107,9 +153,9 @@ public sealed class TerminalLayoutTests : BunitContext
     public async Task HandleDisplay_ShowsContact()
     {
         IRenderedComponent<TerminalLayout> cut = Render<TerminalLayout>();
-        cut.Markup.Assert().ContainsNot("@werecodent.com");
+        cut.Markup.Assert().Contains(0, "@werecodent.com");
         await SubmitPromptAsync("display contact", cut);
-        cut.Markup.Assert().Contains("@werecodent.com");
+        cut.Markup.Assert().Contains(2, "@werecodent.com");
     }
 
     [Theory, RandomData]

@@ -2,9 +2,9 @@ name: Integration
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   testing:
@@ -16,15 +16,14 @@ jobs:
     environment: staging
     timeout-minutes: 15
     steps:
-    - name: Checkout
-      uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: 11.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
 
-    - name: Build & Test
-      run: ./build/run.sh test
-      shell: bash
-    
+      - name: Build & Test
+        run: ./build/run.sh test
+        shell: bash
