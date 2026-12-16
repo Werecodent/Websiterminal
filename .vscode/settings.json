@@ -1,76 +1,94 @@
 {
-    "omnisharp.enableEditorConfigSupport": true,
-    "dotnet.formatting.organizeImportsOnFormat": true,
-    "dotnet.unitTests.runSettingsPath": "./tests/TestSettings.runsettings",
-    "dotnet.defaultSolution": "Websiterminal.slnx",
-    "git.enableSmartCommit": true,
-    "git.enableCommitSigning": true,
-    "editor.formatOnSave": true,
-    "editor.codeActionsOnSave": {
-        "source.organizeImports": "always"
-    },
-    "editor.rulers": [
-        120
-    ],
-    "files.associations": {
-        "*.min.*": "min"
-    },
-    "[csharp]": {
-        "editor.defaultFormatter": "csharpier.csharpier-vscode"
-    },
-    "[xml]": {
-        "editor.defaultFormatter": "csharpier.csharpier-vscode"
-    },
-    "[min]": {
-        "editor.formatOnSave": false
-    },
-    "json.schemaDownload.trustedDomains": {
-        "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json": true
-    },
-    "cSpell.words": [
-        "Analyser",
-        "ASPNETCORE",
-        "Blazor",
-        "buildtransitive",
-        "Bunit",
-        "changefreq",
-        "contentfiles",
-        "cooldown",
-        "docfx",
-        "globaltool",
-        "importmap",
-        "LASTEXITCODE",
-        "Lindhart",
-        "Meziantou",
-        "netstandard",
-        "onclick",
-        "Pkgcoverlet",
-        "reportgenerator",
-        "Roslynator",
-        "runsettings",
-        "targetdir",
-        "testsettings",
-        "Websiterminal",
-        "Werebunny",
-        "Werecodent",
-        "Xunit"
-    ],
-    "cSpell.ignorePaths": [
-        "**/usr/local/share/dotnet",
-        "**/var/folders/",
-        ".vscode/",
-        "artifacts/",
-        "docs/template/",
-        ".editorconfig",
-        ".gitignore",
-        "nuget.config",
-        "*.min.*",
-        "*.css"
-    ],
-    "cSpell.enabledNotifications": {
-        "Lines too Long": false,
-        "Maximum Word Length Exceeded": false,
-    },
-    "editor.inlineSuggest.enabled": false,
-    "explorer.autoReveal": "focusNoScroll"
+  "omnisharp.enableEditorConfigSupport": true,
+  "dotnet.formatting.organizeImportsOnFormat": true,
+  "dotnet.unitTests.runSettingsPath": "./tests/TestSettings.runsettings",
+  "dotnet.defaultSolution": "Websiterminal.slnx",
+  "git.enableSmartCommit": true,
+  "git.enableCommitSigning": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always"
+  },
+  "editor.rulers": [120],
+  "files.associations": {
+    "*.min.*": "min"
+  },
+  "[csharp]": {
+    "editor.defaultFormatter": "csharpier.csharpier-vscode"
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "csharpier.csharpier-vscode"
+  },
+  "[min]": {
+    "editor.formatOnSave": false
+  },
+  "[jsonc]": {
+    "prettier.trailingComma": "none"
+  },
+  "prettier.printWidth": 100,
+  "prettier.useEditorConfig": false,
+  "json.schemaDownload.trustedDomains": {
+    "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json": true
+  },
+  "cSpell.words": [
+    "Analyser",
+    "ASPNETCORE",
+    "autofocus",
+    "Blazor",
+    "buildtransitive",
+    "Bunit",
+    "changefreq",
+    "contentfiles",
+    "cooldown",
+    "Descramble",
+    "docfx",
+    "globaltool",
+    "Hsts",
+    "importmap",
+    "inheritdoc",
+    "LASTEXITCODE",
+    "Lindhart",
+    "Meziantou",
+    "nbsp",
+    "netstandard",
+    "noai",
+    "noimageai",
+    "nosnippet",
+    "onblur",
+    "onclick",
+    "Pkgcoverlet",
+    "rendermode",
+    "reportgenerator",
+    "Roslynator",
+    "runsettings",
+    "stylesheet",
+    "targetdir",
+    "testsettings",
+    "urlset",
+    "Websiterminal",
+    "Werebunny",
+    "Werecodent",
+    "wwwroot",
+    "Xunit"
+  ],
+  "cSpell.ignorePaths": [
+    "**/usr/local/share/dotnet",
+    "**/var/folders/",
+    ".vscode/",
+    "artifacts/",
+    "docs/template/",
+    ".editorconfig",
+    ".gitignore",
+    "nuget.config",
+    "robots.txt",
+    "*.min.*",
+    "*.css"
+  ],
+  "cSpell.enabledNotifications": {
+    "Lines too Long": false,
+    "Maximum Word Length Exceeded": false
+  },
+  "editor.inlineSuggest.enabled": false,
+  "editor.inlayHints.enabled": "off",
+  "explorer.autoReveal": "focusNoScroll"
 }

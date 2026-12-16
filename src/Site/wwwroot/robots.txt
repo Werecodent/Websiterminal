@@ -1,0 +1,32 @@
+# Search engines
+User-agent: DuckDuckBot
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: Applebot
+User-agent: Yeti
+User-agent: Baiduspider
+User-agent: YandexBot
+Allow: /
+
+# AI search bots
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amzn-SearchBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+Allow: /
+
+# Content signals
+User-Agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Allow: /
+
+# Default
+User-agent: *
+Disallow: /
+
+Sitemap: https://www.werecodent.com/sitemap.xml

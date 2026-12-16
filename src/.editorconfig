@@ -10,3 +10,11 @@ dotnet_diagnostic.CS1573.severity = None
 # Bad rules that advocate for less maintainable documentation.
 dotnet_diagnostic.MA0197.severity = None
 dotnet_diagnostic.MA0203.severity = None
+
+# Default of .ConfigureAwait(true) for UI is proper.
+dotnet_diagnostic.CA2007.severity = None
+dotnet_diagnostic.MA0004.severity = None
+dotnet_diagnostic.VSTHRD111.severity = None
+
+# Razor partial classes must be public and supports better documentation.
+dotnet_diagnostic.CA1515.severity = None

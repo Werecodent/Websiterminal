@@ -6,7 +6,7 @@
 [![[Coverage]](https://codecov.io/gh/Werecodent/Websiterminal/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/Websiterminal/branch/main)
 [![[Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
 
-The C# Blazor website for the organization.
+`Websiterminal` is a [Blazor](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor) website, developed by humans, that has the look and feel of a classic terminal. It serves as the main website for the [Werecodent](https://github.com/Werecodent) organization.
 
 ## Documentation
 
@@ -31,13 +31,13 @@ View the [license](LICENSE.txt) file for more details.
 
 ## Acknowledgments
 
-* [CreateAndFake](https://github.com/Werecodent/CreateAndFake): For testing behavior.
-* [xUnit](https://github.com/xunit/xunit) + [bUnit](https://bunit.dev): For running tests.
-* [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
-* [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
-* [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
-* [Cloudflare](https://www.cloudflare.com) + [Cloudflare Workers](https://www.cloudflare.com/products/workers): For deploying and hosting the site.
-* [DocFX](https://github.com/dotnet/docfx): For building the documentation site.
-* [CSharpier](https://github.com/belav/csharpier): For formatting code.
-* [GitHub](https://github.com): For hosting code.
-* [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.
+- [CreateAndFake](https://github.com/Werecodent/CreateAndFake): For testing behavior.
+- [xUnit](https://github.com/xunit/xunit) + [bUnit](https://bunit.dev): For running tests.
+- [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
+- [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
+- [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
+- [Cloudflare](https://www.cloudflare.com) + [Cloudflare Workers](https://www.cloudflare.com/products/workers): For deploying and hosting the site.
+- [DocFX](https://github.com/dotnet/docfx): For building the documentation site.
+- [CSharpier](https://github.com/belav/csharpier) + [Prettier](https://github.com/prettier): For formatting code.
+- [GitHub](https://github.com): For hosting code.
+- [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.

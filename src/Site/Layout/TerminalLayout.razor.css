@@ -1,0 +1,12 @@
+button.submit {
+  text-decoration: none;
+}
+
+.dull {
+  color: #025839;
+  text-shadow: 0 0 1px #606060;
+}
+
+.input {
+  display: flex;
+}

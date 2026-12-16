@@ -6,7 +6,7 @@ namespace Werecodent.Websiterminal.Site;
 
 /// <summary>Contains the assembly's entrypoint.</summary>
 [ExcludeFromCodeCoverage]
-internal static class Program
+public static class Program
 {
     /// <summary>Initializes and runs the website.</summary>
     /// <param name="args">Command-line arguments.</param>
@@ -18,6 +18,8 @@ internal static class Program
 
     internal static WebAssemblyHostBuilder ConfigureHost(string[] args)
     {
+        ArgumentNullException.ThrowIfNull(args);
+
         WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
         builder.RootComponents.Add<App>("#app");
         builder.RootComponents.Add<HeadOutlet>("head::after");

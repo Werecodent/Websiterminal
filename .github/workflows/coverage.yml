@@ -2,30 +2,30 @@ name: Coverage
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
-jobs:    
+jobs:
   coverage:
     runs-on: ubuntu-latest
     environment: staging
     timeout-minutes: 15
     steps:
-    - name: Checkout
-      uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: 11.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
 
-    - name: Build & Check Test Coverage
-      shell: bash
-      run: ./build/run.sh coverage
+      - name: Build & Check Test Coverage
+        shell: bash
+        run: ./build/run.sh coverage
 
-    - name: Upload Coverage
-      uses: codecov/codecov-action@v6
-      with:
-        directory: ./artifacts/coverage
-        token: ${{ Secrets.CODECOV_TOKEN }}
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v6
+        with:
+          directory: ./artifacts/coverage
+          token: ${{ Secrets.CODECOV_TOKEN }}

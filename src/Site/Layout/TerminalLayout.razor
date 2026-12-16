@@ -1,0 +1,45 @@
+﻿@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+
+@inherits LayoutComponentBase
+
+<main>
+    <article>
+        @Body
+        <p>&gt; list user commands</p>
+        <p>* <a class="command" href="/" @onclick=@(_ => RunAsync("goto home")) @onclick:preventDefault>goto home</a>
+        </p>
+        <p>* <a class="command" href="game" @onclick=@(_ => RunAsync("goto game")) @onclick:preventDefault>goto game</a>
+        </p>
+        <p>
+            * <a class="command" href="https://github.com/Werecodent" @onclick=@(_ => RunAsync("goto github"))
+                 @onclick:preventDefault target="_blank">goto github</a> ⤤
+        </p>
+        <p>
+            * <a class="command" href="https://github.com/sponsors/Werecodent" @onclick=@(_ => RunAsync("goto sponsor"))
+                 @onclick:preventDefault target="_blank">goto sponsor</a> ⤤
+        </p>
+        <p>* display contact <span class="dull">(click disabled)</span></p>
+        <p>Type or click the desired command.</p>
+        @foreach (Execution execution in _history)
+        {
+            <p>&gt; @execution.Prompt</p>
+            if (execution.IsError)
+            {
+                <p class="error">@execution.Result</p>
+            }
+            else if (execution.Result != null)
+            {
+                <p class="result">@execution.Result</p>
+            }
+        }
+        <EditForm Model=@this OnSubmit="RunCommandAsync">
+            <span class="input">
+                <p>&gt;&nbsp;</p>
+                <InputText class="prompt" autocomplete="off" maxLength="32" placeholder="(type command here)"
+                           @ref=@_promptRef @bind-Value=@CurrentTextPrompt @onkeyup=@ReadPromptKey />
+                <button class="submit" type="submit">⏎</button>
+            </span>
+        </EditForm>
+    </article>
+</main>
