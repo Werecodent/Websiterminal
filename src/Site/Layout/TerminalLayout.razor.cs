@@ -44,11 +44,13 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
 
     /// <summary>Executes the current prompt.</summary>
     /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
-    internal async Task RunCommandAsync()
+    internal Task RunCommandAsync()
     {
-        await RunAsync(CurrentTextPrompt);
+        string? prompt = CurrentTextPrompt;
         CurrentTextPrompt = null;
         _history.ResetPromptView();
+
+        return RunAsync(prompt);
     }
 
     /// <inheritdoc cref="RunAsync(string?,string,string)"/>
@@ -67,7 +69,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
     /// <param name="command">Command of the <paramref name="prompt"/>.</param>
     /// <param name="target">Arguments of the <paramref name="prompt"/>.</param>
     /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
-    private async Task RunAsync(string? prompt, string command, string target)
+    private Task RunAsync(string? prompt, string command, string target)
     {
         switch (command.ToUpperInvariant())
         {
@@ -81,8 +83,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
                 HandleDisplay(prompt, target);
                 break;
             case "GOTO":
-                await HandleGotoAsync(prompt, target);
-                break;
+                return HandleGotoAsync(prompt, target);
             case "LOAD":
             case "LIST":
                 _history.AddError(prompt, "Error: 403 (Forbidden)");
@@ -94,6 +95,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
                 _history.AddError(prompt, "Error: 400 (Bad Request)");
                 break;
         }
+        return Task.CompletedTask;
     }
 
     /// <summary>Executes <c>'say'</c> commands.</summary>
@@ -153,16 +155,14 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
 
     /// <summary>Executes <c>'goto'</c> commands.</summary>
     /// <inheritdoc cref="RunAsync(string?,string,string)"/>
-    private async Task HandleGotoAsync(string? prompt, string target)
+    private Task HandleGotoAsync(string? prompt, string target)
     {
         switch (target.ToUpperInvariant())
         {
             case "GITHUB":
-                await OpenInNewTabAsync(prompt, "https://github.com/Werecodent");
-                break;
+                return OpenInNewTabAsync(prompt, "https://github.com/Werecodent");
             case "SPONSOR":
-                await OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
-                break;
+                return OpenInNewTabAsync(prompt, "https://github.com/sponsors/Werecodent");
             case "HOME":
                 navigator.NavigateTo("", true);
                 break;
@@ -170,6 +170,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
                 navigator.NavigateTo(target, true);
                 break;
         }
+        return Task.CompletedTask;
     }
 
     /// <summary>Opens the <paramref name="link"/> in a new tab.</summary>
@@ -192,6 +193,14 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await _promptRef!.Element!.Value.FocusAsync();
+        try
+        {
+            await scriptRunner.InvokeVoidAsync("scrollToPageBottom");
+        }
+        catch
+        {
+            // Failure to scroll is not a critical error.
+        }
     }
 }
 
