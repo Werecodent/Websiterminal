@@ -25,6 +25,7 @@
   "[jsonc]": {
     "prettier.trailingComma": "none"
   },
+  "prettier.printWidth": 100,
   "prettier.useEditorConfig": false,
   "json.schemaDownload.trustedDomains": {
     "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json": true
@@ -39,6 +40,7 @@
     "changefreq",
     "contentfiles",
     "cooldown",
+    "Descramble",
     "docfx",
     "globaltool",
     "Hsts",
@@ -47,6 +49,7 @@
     "LASTEXITCODE",
     "Lindhart",
     "Meziantou",
+    "nbsp",
     "netstandard",
     "noai",
     "noimageai",

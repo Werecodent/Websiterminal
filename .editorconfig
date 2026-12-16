@@ -4,14 +4,13 @@ root = true
 [*]
 end_of_line = lf
 insert_final_newline = true
+max_line_length = 100
+guidelines = 120
 
 [*.{cmd,ps1}]
 end_of_line = crlf
 
 [*.{cs,razor,cshtml}]
-guidelines = 120
-max_line_length = 100
-
 csharp_style_namespace_declarations = file_scoped
 dotnet_code_quality.CA1062.null_check_validation_methods = CreateAndFake.Design.ArgumentGuard.ThrowIfNull
 
@@ -78,6 +77,7 @@ dotnet_diagnostic.MA0051.severity = None
 dotnet_diagnostic.CA1000.severity = None
 dotnet_diagnostic.CA1040.severity = None
 dotnet_diagnostic.MA0018.severity = None
+dotnet_diagnostic.MA0130.severity = None
 dotnet_diagnostic.MA0165.severity = None
 dotnet_diagnostic.RCS1241.severity = None
 dotnet_diagnostic.S1133.severity = None
@@ -109,6 +109,7 @@ dotnet_diagnostic.MA0003.severity = None
 dotnet_diagnostic.MA0006.severity = None
 dotnet_diagnostic.MA0076.severity = None
 dotnet_diagnostic.MA0169.severity = None
+dotnet_diagnostic.MA0219.severity = None
 dotnet_diagnostic.RCS1089.severity = None
 dotnet_diagnostic.RCS1123.severity = None
 dotnet_diagnostic.S1751.severity = None

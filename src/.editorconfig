@@ -15,3 +15,6 @@ dotnet_diagnostic.MA0203.severity = None
 dotnet_diagnostic.CA2007.severity = None
 dotnet_diagnostic.MA0004.severity = None
 dotnet_diagnostic.VSTHRD111.severity = None
+
+# Razor partial classes must be public and supports better documentation.
+dotnet_diagnostic.CA1515.severity = None

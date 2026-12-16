@@ -1,4 +1,7 @@
-﻿@inherits LayoutComponentBase
+﻿@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+
+@inherits LayoutComponentBase
 
 <main>
     <article>
@@ -16,7 +19,7 @@
         </p>
         <p>* display contact <span class="dull">(click disabled)</span></p>
         <p>Type or click the desired command.</p>
-        @foreach (Command execution in Executions)
+        @foreach (Execution execution in _history)
         {
             <p>&gt; @execution.Prompt</p>
             if (execution.IsError)
@@ -28,11 +31,11 @@
                 <p>@execution.Result</p>
             }
         }
-        <EditForm Model="CurrentPrompt" OnValidSubmit="RunCommandAsync">
+        <EditForm Model=@this OnSubmit="RunCommandAsync">
             <span class="input">
-                <p>&gt; </p>
+                <p>&gt;&nbsp;</p>
                 <InputText class="prompt" autocomplete="off" maxLength="32" placeholder="(type command here)"
-                           @ref=@_promptRef @bind-Value=@CurrentPrompt.Prompt @onkeyup=@ReadKey />
+                           @ref=@_promptRef @bind-Value=@CurrentTextPrompt @onkeyup=@ReadPromptKey />
                 <button class="submit" type="submit">⏎</button>
             </span>
         </EditForm>

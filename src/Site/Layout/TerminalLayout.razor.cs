@@ -6,64 +6,49 @@ using Microsoft.JSInterop;
 namespace Werecodent.Websiterminal.Site.Layout;
 
 #pragma warning disable CA1031 // Required for script calls.
-#pragma warning disable CA1515 // Partial scope must match.
 
 /// <summary>Layout for terminal pages.</summary>
 /// <param name="navigator">Manages links.</param>
 /// <param name="scriptRunner">Manages script calls.</param>
 public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scriptRunner)
 {
+    /// <summary>All executed commands for the page.</summary>
+    private readonly ExecutionLog _history = new();
+
+    /// <summary>Reference for the command prompt.</summary>
     private InputText? _promptRef;
 
-    private int _promptPosition = 0;
+    /// <summary>Value of the command prompt.</summary>
+    internal string? CurrentTextPrompt { get; set; } = null;
 
-    internal List<Command> Executions { get; } = [];
-
-    internal Command CurrentPrompt { get; private set; } = new();
-
-    internal void ReadKey(KeyboardEventArgs args)
+    /// <summary>Handles special behavior based upon key input.</summary>
+    /// <param name="args">Key details for the triggering event.</param>
+    internal void ReadPromptKey(KeyboardEventArgs args)
     {
-        void setPrompt()
-        {
-            if (_promptPosition == 0)
-            {
-                CurrentPrompt = new();
-            }
-            else
-            {
-                CurrentPrompt = new() { Prompt = Executions[^_promptPosition].Prompt };
-            }
-        }
-
         if (args.Key.Contains("up", StringComparison.InvariantCultureIgnoreCase))
         {
-            if (++_promptPosition > Executions.Count)
-            {
-                _promptPosition = 0;
-            }
-            setPrompt();
+            CurrentTextPrompt = _history.ViewPreviousPrompt();
         }
         else if (args.Key.Contains("down", StringComparison.InvariantCultureIgnoreCase))
         {
-            if (--_promptPosition < 0)
-            {
-                _promptPosition = Executions.Count;
-            }
-            setPrompt();
+            CurrentTextPrompt = _history.ViewNextPrompt();
         }
         else
         {
-            _promptPosition = 0;
+            _history.ResetPromptView();
         }
     }
 
+    /// <summary>Executes the current prompt.</summary>
+    /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
     internal async Task RunCommandAsync()
     {
-        await RunAsync(CurrentPrompt.Prompt);
-        CurrentPrompt = new();
-        _promptPosition = 0;
+        await RunAsync(CurrentTextPrompt);
+        CurrentTextPrompt = null;
+        _history.ResetPromptView();
     }
 
+    /// <inheritdoc cref="RunAsync(string?,string,string)"/>
     internal Task RunAsync(string? prompt)
     {
         string text = prompt?.Trim() ?? "";
@@ -74,12 +59,17 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
             : RunAsync(prompt, text[..split], text[(split + 1)..].Trim(' ', '\'', '"'));
     }
 
+    /// <summary>Executes the <paramref name="prompt"/>.</summary>
+    /// <param name="prompt">Command with arguments being executed.</param>
+    /// <param name="command">Command of the <paramref name="prompt"/>.</param>
+    /// <param name="target">Arguments of the <paramref name="prompt"/>.</param>
+    /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
     private async Task RunAsync(string? prompt, string command, string target)
     {
         switch (command.ToUpperInvariant())
         {
             case "":
-                AddResponse(prompt, null);
+                _history.AddResponse(prompt, null);
                 break;
             case "SAY":
                 HandleSay(prompt, target);
@@ -92,17 +82,19 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
                 break;
             case "LOAD":
             case "LIST":
-                AddError(prompt, "Error: 403 (Forbidden)");
+                _history.AddError(prompt, "Error: 403 (Forbidden)");
                 break;
             case "BREW":
-                AddError(prompt, "Error: 418 (I'm a teapot)");
+                _history.AddError(prompt, "Error: 418 (I'm a teapot)");
                 break;
             default:
-                AddError(prompt, "Error: 400 (Bad Request)");
+                _history.AddError(prompt, "Error: 400 (Bad Request)");
                 break;
         }
     }
 
+    /// <summary>Executes <c>'say'</c> commands.</summary>
+    /// <inheritdoc cref="RunAsync(string?,string,string)"/>
     private void HandleSay(string? prompt, string target)
     {
         if (
@@ -112,7 +104,7 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
                 .EndsWith("GAME", StringComparison.InvariantCulture)
         )
         {
-            AddError(prompt, "Error: 400 (Bad Request)");
+            _history.AddError(prompt, "Error: 400 (Bad Request)");
             return;
         }
 
@@ -122,55 +114,42 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
             case "A MIRROR":
             case "REFLECTION":
             case "A REFLECTION":
-                AddResponse(prompt, "Congratulations! That's the answer.");
+                _history.AddResponse(prompt, "Congratulations! That's the answer.");
                 break;
             default:
-                AddResponse(prompt, "Sorry, that's not the answer.");
+                _history.AddResponse(prompt, "Sorry, that's not the answer.");
                 break;
         }
     }
 
+    /// <summary>Executes <c>'display'</c> commands.</summary>
+    /// <inheritdoc cref="RunAsync(string?,string,string)"/>
     private void HandleDisplay(string? prompt, string target)
     {
-        // Casual scrambling to help prevent bot scraping (information is public.)
-        static string buildNumber()
-        {
-            const string nation = "+1";
-            const int area = 3 * (20 + 10 * 5) - 2;
-            const int first = -59 + (90 - 2 * 40) * 100;
-            const int last = 0 * (15 + 2) / 1 + 18300 / 2;
-            return $"<a href=tel:{nation}{area}{first}{last}>{string.Join(' ', nation, area, first, last)}</a>";
-        }
-
-        static string buildEmail()
-        {
-            const string name = "contact";
-            const string domain = "werecodent.com";
-            return $"<a href=mailto:{name}@{domain}>{name}@{domain}</a>";
-        }
-
         switch (target.ToUpperInvariant())
         {
             case "CONTACT":
-                AddResponse(
+                _history.AddResponse(
                     prompt,
                     string.Join(
                         "<br />",
-                        $"Email: {buildEmail()}",
-                        $"Phone: {buildNumber()}",
+                        $"Email: {Scrambler.Descramble("N2EZaHJlZD1pYWNsbG85Y2xub2FcdEB3Y3JhY2lkXW5zLmBvaD5cb250X2NwQHFlamVib2FlaXQnY29tOi9dPg==")}",
+                        $"Phone: {Scrambler.Descramble("N2EZaHJlZD1wZWY6IzExMDU5LzEyMTUwPCstICwwMCA4NC4gNDEuMDwvXz4=")}",
                         "Please text first before calling."
                     )
                 );
                 break;
             case "PAGE":
-                AddError(prompt, "Error: 403 (Forbidden)");
+                _history.AddError(prompt, "Error: 403 (Forbidden)");
                 break;
             default:
-                AddError(prompt, "Error: 400 (Bad Request)");
+                _history.AddError(prompt, "Error: 400 (Bad Request)");
                 break;
         }
     }
 
+    /// <summary>Executes <c>'goto'</c> commands.</summary>
+    /// <inheritdoc cref="RunAsync(string?,string,string)"/>
     private async Task HandleGotoAsync(string? prompt, string target)
     {
         switch (target.ToUpperInvariant())
@@ -190,41 +169,20 @@ public partial class TerminalLayout(NavigationManager navigator, IJSRuntime scri
         }
     }
 
+    /// <summary>Opens the <paramref name="link"/> in a new tab.</summary>
+    /// <param name="link">Target destination to navigate to.</param>
+    /// <inheritdoc cref="RunAsync(string?,string,string)"/>
     private async Task OpenInNewTabAsync(string? prompt, string link)
     {
         try
         {
             await scriptRunner.InvokeVoidAsync("open", link, "_blank");
-            AddResponse(prompt, "Opened link in a new tab.");
+            _history.AddResponse(prompt, "Opened link in a new tab.");
         }
         catch (Exception)
         {
-            AddError(prompt, "Error: 503 (Service Unavailable)");
+            _history.AddError(prompt, "Error: 503 (Service Unavailable)");
         }
-    }
-
-    private void AddResponse(string? prompt, string? response)
-    {
-        Executions.Add(
-            new Command()
-            {
-                IsError = false,
-                Prompt = prompt,
-                Result = response == null ? null : (MarkupString)response,
-            }
-        );
-    }
-
-    private void AddError(string? prompt, string error)
-    {
-        Executions.Add(
-            new Command()
-            {
-                IsError = true,
-                Prompt = prompt,
-                Result = (MarkupString)error,
-            }
-        );
     }
 
     /// <inheritdoc/>

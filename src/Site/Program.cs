@@ -6,7 +6,7 @@ namespace Werecodent.Websiterminal.Site;
 
 /// <summary>Contains the assembly's entrypoint.</summary>
 [ExcludeFromCodeCoverage]
-internal static class Program
+public static class Program
 {
     /// <summary>Initializes and runs the website.</summary>
     /// <param name="args">Command-line arguments.</param>

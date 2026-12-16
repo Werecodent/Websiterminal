@@ -69,6 +69,7 @@ button {
   width: 356px;
   border-radius: 5px;
   background-color: #606060;
+  overflow-x: hidden;
 }
 
 .progress-fill {
