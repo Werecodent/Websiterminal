@@ -6,7 +6,7 @@
 [![[Coverage]](https://codecov.io/gh/Werecodent/Websiterminal/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/Websiterminal/branch/main)
 [![[Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
 
-The C# Blazor website for the organization.
+`Websiterminal` is a [Blazor](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor) website, developed by humans, that has the look and feel of a classic terminal. It serves as the main website for the [Werecodent](https://github.com/Werecodent) organization.
 
 ## Documentation
 

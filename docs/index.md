@@ -2,18 +2,8 @@
 
 ## Overview
 
-Welcome! This is the homepage.
+`Websiterminal` is a [Blazor](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor) website, developed by humans, that has the look and feel of a classic terminal. It serves as the main website for the [Werecodent](https://github.com/Werecodent) organization.
 
-This project template aims to be as clear as possible with minimal root noise. Here's some details for the template:
+### Usage
 
-### ./artifacts
-
-Generated upon building, this folder contains everything created by the project. Deleting this folder leaves the project in a clean state.
-
-### Directory.Build.props
-
-Contains common build properties and dependencies shared among all child projects/folders.
-
-### .editorconfig
-
-Contains rules for all child projects/folders. Instances under src & tests generally contain analyzer settings.
+As the site itself is not a package or service to use, it mainly serves as a demonstration, and any documentation here is for developer reference.
